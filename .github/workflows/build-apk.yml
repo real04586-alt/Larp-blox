@@ -29,18 +29,21 @@ jobs:
           java-version: "21"
 
       - name: Setup Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build web app
+      - name: Build project
         run: npm run build
 
       - name: Install Capacitor Android
         run: npm install @capacitor/android
 
-      - name: Add Android platform
+      - name: Add Android
         run: npx cap add android
 
       - name: Sync Android
